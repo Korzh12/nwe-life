@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07121b">
+<title>Ihor Boost — Life-OS</title>
+<link rel="stylesheet" href="/static/styles.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><div><div class="eyebrow">LIFE OPERATING SYSTEM</div><h1>Ihor Boost</h1></div><button class="icon-btn" id="settings" aria-label="Настройки">⚙</button></header>
+<section class="quick card">
+  <div class="quick-head"><span class="spark">✦</span><b>Быстрая запись</b><span class="muted" id="ai-state">ИИ-парсер</span></div>
+  <textarea id="quick-text" rows="2" placeholder="Например: съел 200 г курицы, выпил 500 мл воды, сделал жим 80×8..."></textarea>
+  <div class="quick-actions"><button class="mic-btn" id="mic" title="Голосовой ввод">🎙</button><button class="primary-btn" id="send-log">Разобрать запись <span>↗</span></button></div>
+  <div class="hint" id="log-result"></div>
+</section>
+<div class="date-row"><button id="prev-day">‹</button><b id="date-label">Сегодня</b><button id="next-day">›</button></div>
+<section class="hero card">
+  <div class="hero-top"><div><div class="muted">Общий рейтинг дня</div><div class="score-line"><strong id="overall">—</strong><span>/ 100</span></div></div><span class="status-pill" id="day-status">Нет данных</span></div>
+  <div class="bar"><i id="overall-bar"></i></div><div class="muted small" id="overall-note">Заполни первый показатель, чтобы начать историю.</div>
+</section>
+<div class="section-title"><h2>Показатели</h2><span class="muted small">Рейтинг 0–100</span></div>
+<section class="module-grid">
+  <button class="module-card" data-tab="nutrition"><span class="module-icon">🥗</span><span>Питание</span><b id="nutrition-score">—</b><small id="nutrition-sub">Нет записей</small><div class="mini-bar"><i id="nutrition-bar"></i></div></button>
+  <button class="module-card" data-tab="sleep"><span class="module-icon">🌙</span><span>Сон</span><b id="sleep-score">—</b><small id="sleep-sub">Нет записей</small><div class="mini-bar"><i id="sleep-bar"></i></div></button>
+  <button class="module-card" data-tab="workouts"><span class="module-icon">🏋️</span><span>Тренировки</span><b id="workout-score">—</b><small id="workout-sub">Нет записей</small><div class="mini-bar"><i id="workout-bar"></i></div></button>
+  <button class="module-card" data-tab="skills"><span class="module-icon">🚀</span><span>Скиллы</span><b id="skills-score">—</b><small id="skills-sub">Нет навыков</small><div class="mini-bar"><i id="skills-bar"></i></div></button>
+</section>
+<section class="card cns-card"><div class="section-title inline"><h2>ЦНС и организм</h2><button class="help-btn" data-help="ЦНС">?</button></div><div class="cns-row"><div><strong id="cns-score">—</strong><span class="muted"> / 100</span></div><button class="outline-btn" data-tab="cns">Ежедневный опрос →</button></div><div class="bar"><i id="cns-bar"></i></div><p class="muted small">9 вопросов о самочувствии, энергии, фокусе и эмоциональном фоне.</p></section>
+<section class="card coach-card"><div class="section-title inline"><h2>Коуч</h2><span class="coach-tag">AI COACH</span></div><p id="coach-headline">Твой персональный коуч появится после первых записей.</p><button class="text-btn" id="coach-open">Получить разбор периода →</button></section>
+<nav class="bottom-nav">
+<button class="nav-item active" data-tab="home"><span>⌂</span>Главная</button>
+<button class="nav-item" data-tab="nutrition"><span>♧</span>Питание</button>
+<button class="nav-item" data-tab="cns"><span>∿</span>Состояние</button>
+<button class="nav-item" data-tab="skills"><span>✧</span>Скиллы</button>
+</nav>
+</div>
+<div class="modal-backdrop hidden" id="modal"><div class="modal card"><div class="modal-head"><h2 id="modal-title">Раздел</h2><button class="icon-btn" id="modal-close">×</button></div><div id="modal-body"></div></div></div>
+<script src="/static/app.js"></script>
+</body></html>
